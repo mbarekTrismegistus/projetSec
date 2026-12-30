@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fb">
+  <title>Folio — Your documents, in order</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 2.75h7l5 5v13.5H7a3 3 0 0 1-3-3V5.75a3 3 0 0 1 3-3Z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19H3.5ZM16 5.5a3 3 0 0 1 0 5.7M17 13a4 4 0 0 1 3.5 4.5V19H17"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 7l5 5-5 5M8 12h12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+  </svg>
+
+  <div id="auth-view" class="auth-layout">
+    <section class="auth-showcase" aria-hidden="true">
+      <div class="auth-brand"><span class="brand-mark">F</span><span>folio<span class="brand-dot">.</span></span></div>
+      <div class="showcase-copy"><span class="showcase-kicker">YOUR WORKSPACE, ORGANIZED</span><h1>Good ideas deserve a<br>better place to live.</h1><p>Keep notes, plans, and working documents in one calm space.</p></div>
+      <div class="showcase-art"><div class="art-orb art-orb-one"></div><div class="art-orb art-orb-two"></div><div class="art-card art-card-back"><span></span><span></span><span></span></div><div class="art-card art-card-front"><div class="art-card-top"><span class="art-file-icon">▤</span><span>Project brief</span><span>•••</span></div><div class="art-line long"></div><div class="art-line"></div><div class="art-line short"></div><div class="art-card-bottom"><span class="art-avatar">A</span><span>Updated just now</span></div></div></div>
+      <p class="showcase-footer">A simpler way to stay on top of your work.</p>
+    </section>
+    <main class="auth-content">
+      <div class="auth-mobile-brand"><span class="brand-mark">F</span><span>folio<span class="brand-dot">.</span></span></div>
+      <div class="auth-card"><p class="eyebrow">WELCOME TO FOLIO</p><h2 id="auth-title">Sign in to your workspace</h2><p class="auth-subtitle" id="auth-subtitle">Your documents are right where you left them.</p>
+        <form id="auth-form" autocomplete="on"><label for="auth-username">Username</label><input id="auth-username" name="username" autocomplete="username" placeholder="Enter your username" required><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><p id="auth-error" class="form-error" role="alert" hidden></p><button id="auth-submit" class="button button-primary auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button></form>
+        <p class="auth-switch"><span id="auth-switch-copy">New to Folio?</span> <button id="auth-toggle" type="button">Create an account</button></p>
+      </div>
+      <p class="auth-copyright">© 2026 Folio Workspace</p>
+    </main>
+  </div>
+
+  <div id="app-view" class="app-layout" hidden>
+    <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="/documents" data-route="/documents"><span class="brand-mark">F</span><span>folio<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label"><span class="workspace-icon">W</span><span><strong>Workspace</strong><small>Personal space</small></span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="/documents" data-route="/documents" data-nav="documents"><svg class="icon"><use href="#i-file"/></svg><span>My documents</span></a>
+        <div id="admin-nav" hidden><p class="nav-label admin-label">MANAGEMENT</p><a href="/admin/documents" data-route="/admin/documents" data-nav="admin-documents"><svg class="icon"><use href="#i-grid"/></svg><span>All documents</span></a><a href="/admin/users" data-route="/admin/users" data-nav="admin-users"><svg class="icon"><use href="#i-users"/></svg><span>People</span></a></div>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-profile"><span id="sidebar-avatar" class="avatar">A</span><span class="profile-copy"><strong id="sidebar-name">Account</strong><small id="sidebar-role">Member</small></span></div><button id="logout-button" class="sidebar-logout" type="button"><svg class="icon"><use href="#i-logout"/></svg> Sign out</button></div>
+    </aside>
+    <div class="app-column"><header class="topbar"><button id="mobile-menu" class="icon-button mobile-menu" type="button" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button><div id="breadcrumb" class="breadcrumb"></div><form id="search-form" class="top-search" role="search"><svg class="icon"><use href="#i-search"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Search documents" aria-label="Search documents"><kbd>/</kbd></form><span id="top-avatar" class="avatar top-avatar">A</span></header><main id="main-content" class="main-content" tabindex="-1"></main></div>
+  </div>
+
+  <dialog id="editor-dialog" class="editor-dialog" aria-labelledby="editor-title"><form id="editor-form"><div class="dialog-heading"><div><p class="eyebrow">DOCUMENT</p><h2 id="editor-title">New document</h2></div><button id="editor-close" class="icon-button" type="button" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-fields"><label for="editor-name">Title</label><input id="editor-name" maxlength="150" placeholder="Give your document a name" required><label for="editor-body">Content</label><textarea id="editor-body" maxlength="4000" placeholder="Start writing here..." required></textarea></div><p id="editor-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button id="editor-cancel" class="button button-secondary" type="button">Cancel</button><button id="editor-save" class="button button-primary" type="submit">Save document</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

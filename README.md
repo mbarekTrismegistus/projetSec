@@ -1,6 +1,6 @@
 # Folio document workspace
 
-A small document management application built with Spring Boot, Spring Security, JWT, PostgreSQL, and a responsive browser interface. This repository is the local baseline for the ENSET application-security project.
+A small document management application built with Spring Boot, Spring Security, JWT, PostgreSQL, and a responsive browser interface. This repository is the local baseline for the ENSET application-security project. The separate [corrected version](fixed-version/README.md) runs on port `8081` with its own database.
 
 ## Run locally
 
@@ -31,4 +31,4 @@ The application is intentionally used for authorized security testing. Keep it o
 - `bash scripts/live-smoke.sh` checks the API against a running local instance.
 - `mvn test` runs integration tests with an in-memory database.
 
-After collecting the baseline evidence, run Burp Suite, OWASP ZAP, Semgrep, and Schemathesis, verify their findings, implement corrections, and compare the before and after behavior required by the [project brief](Projet1_CCN_SDIA.pdf).
+The five corresponding fixes live in [fixed-version](fixed-version/README.md). Use the two independent applications for the before and after screenshots described in the local reports.

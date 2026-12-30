@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: security_lab_fixed
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab_only_password
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - fixed_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d security_lab_fixed"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  fixed_db:
